@@ -30,10 +30,19 @@ jobs:
       - name: Run unit and API tests
         run: python -m pytest
 
-      # TODO (student): add a step named "Evaluation gate" that runs: python evaluate.py --out reports/eval_report.json
-      #   It must come AFTER the tests and BEFORE "Build image". If the gate fails, the job must stop.
-      # TODO (student): add a step that uploads reports/eval_report.json with actions/upload-artifact@v4 (use `if: always()`).
-      # TODO (student): add a step named "Dependency vulnerability check" that runs pip-audit.
+      - name: Evaluation gate
+        run: python evaluate.py --out reports/eval_report.json
+        # evaluate.py exits 1 on a failed gate -> this step fails -> job stops (no build, no release)
+
+      - name: Upload evaluation report
+        if: always()      # upload even when the gate FAILS — the report is the evidence of why
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/eval_report.json
+
+      - name: Dependency vulnerability check
+        run: pip-audit
 
       - name: Build image
         run: docker build -t observable-ai-service:${{ github.sha }} .
