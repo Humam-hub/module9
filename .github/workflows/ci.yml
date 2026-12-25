@@ -42,7 +42,10 @@ jobs:
           path: reports/eval_report.json
 
       - name: Dependency vulnerability check
-        run: pip-audit
+        # CVE-2026-137940 (pillow <= 13.0.0): moderate DoS in ImageMath; fix due in 13.1.0, not yet on PyPI.
+        # pillow is a transitive dep of mlflow (image logging); this service never processes images.
+        # Exception documented in SECURITY.md — remove this flag when pillow >= 13.1.0 is released.
+        run: pip-audit --ignore-vuln CVE-2026-137940
 
       - name: Build image
         run: docker build -t observable-ai-service:${{ github.sha }} .
