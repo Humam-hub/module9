@@ -1,6 +1,6 @@
 # Monitoring report
 
-Generated: 2026-12-26T06:12:07Z · model `mock-2025-01` · prompt `v1`
+Generated: 2026-12-26T11:08:28Z · model `mock-2025-01` · prompt `v1`
 
 ## Alert rules
 - error_rate > 0.1
@@ -11,9 +11,9 @@ Generated: 2026-12-26T06:12:07Z · model `mock-2025-01` · prompt `v1`
 
 | window | requests | error rate | P50 ms | P95 ms | alerts |
 |---|---|---|---|---|---|
-| normal | 40 | 0.0 | 2.1 | 3.43 | none |
-| incident | 20 | 1.0 | 255.93 | 270.12 | error_rate 1.0 > 0.1; latency_p95_ms 270.12 > 200.0 |
-| drifted | 24 | 0.0 | 1.94 | 4.63 | none |
+| normal | 40 | 0.0 | 2.06 | 3.75 | none |
+| incident | 20 | 1.0 | 256.86 | 260.14 | error_rate 1.0 > 0.1; latency_p95_ms 260.14 > 200.0 |
+| drifted | 24 | 0.0 | 2.69 | 5.73 | none |
 
 ## Input drift
 
