@@ -5,4 +5,5 @@ pytest
 httpx
 pyyaml
 pandas
-mlflow
+mlflow==3.18.2
+pillow==13.0.0

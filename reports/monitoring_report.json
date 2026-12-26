@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-26T06:12:07Z",
+  "model_version": "mock-2025-01",
+  "prompt_version": "v1",
+  "alert_rules": {
+    "error_rate": 0.1,
+    "latency_p95_ms": 200.0
+  },
+  "drift_threshold": 0.25,
+  "windows": {
+    "normal": {
+      "requests": 40,
+      "error_rate": 0.0,
+      "latency_p50_ms": 2.1,
+      "latency_p95_ms": 3.43,
+      "prompt_tokens": 905,
+      "completion_tokens": 608,
+      "cost_usd": 0.001365,
+      "status_counts": {
+        "200": 36,
+        "422": 4
+      },
+      "alerts": [],
+      "refusal_rate": 0.111
+    },
+    "incident": {
+      "requests": 20,
+      "error_rate": 1.0,
+      "latency_p50_ms": 255.93,
+      "latency_p95_ms": 270.12,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "status_counts": {
+        "502": 20
+      },
+      "alerts": [
+        "error_rate 1.0 > 0.1",
+        "latency_p95_ms 270.12 > 200.0"
+      ]
+    },
+    "drifted": {
+      "requests": 24,
+      "error_rate": 0.0,
+      "latency_p50_ms": 1.94,
+      "latency_p95_ms": 4.63,
+      "prompt_tokens": 900,
+      "completion_tokens": 240,
+      "cost_usd": 0.00081,
+      "status_counts": {
+        "200": 24
+      },
+      "alerts": [],
+      "refusal_rate": 1.0
+    }
+  },
+  "drift": {
+    "feature": "question_length_chars",
+    "reference_n": 36,
+    "current_n": 24,
+    "psi": 7.9364,
+    "label": "major drift",
+    "refusal_rate_normal": 0.111,
+    "refusal_rate_drifted": 1.0
+  }
+}
