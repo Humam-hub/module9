@@ -31,7 +31,8 @@ jobs:
         run: python -m pytest
 
       - name: Evaluation gate
-        run: python evaluate.py --out reports/eval_report.json
+        #run: python evaluate.py --out reports/eval_report.json
+        run: python evaluate.py --prompt-version v2 --out reports/eval_report.json
         # evaluate.py exits 1 on a failed gate -> this step fails -> job stops (no build, no release)
 
       - name: Upload evaluation report
